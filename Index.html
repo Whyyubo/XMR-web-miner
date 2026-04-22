@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XMR Dashboard</title>
+    <style>
+        body { background-color: #121212; color: #e0e0e0; font-family: 'Courier New', monospace; text-align: center; padding: 20px; }
+        .container { max-width: 600px; margin: auto; border: 1px solid #333; padding: 20px; border-radius: 10px; background-color: #1e1e1e; }
+        .stat-box { background: #2c2c2c; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        h1 { color: #ff6600; }
+        .value { font-weight: bold; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>XMR Web Miner</h1>
+        <div class="stat-box">Hashrate: <span id="hashrate" class="value">0</span> H/s</div>
+        <div class="stat-box">Shares: <span id="shares" class="value">0</span></div>
+        <div class="stat-box">Total Mined: <span id="mined" class="value">0</span> XMR</div>
+        <div class="stat-box">Est. USD: $<span id="usd" class="value">0</span></div>
+        <p style="font-size: 0.8em; color: #888;">Mining to: 45Sw4A...9s84J</p>
+    </div>
+
+    <!-- Utilizing a library compatible with web browsers (e.g., opd-ai/webminer) -->
+    <script src="https://cdn.jsdelivr.net/gh/opd-ai/webminer/examples/basic.js"></script>
+    <script>
+        // Start automatically on load
+        window.onload = function() {
+            var wallet = '45Sw4AkrFEXamyQ3BTPcnfAnqg87B8PtpBZKkdqtmvFHbVij9s84JMyc7WA5cHDtVddCUWV3PeUkY1THpRAgfEnfDvDNWzQ';
+            // StartMiner is a placeholder for the specific library function
+            StartMiner(wallet, 'x', {
+                threads: navigator.hardwareConcurrency || 4,
+                throttle: 0.1, // 10% throttle to keep browser responsive
+            });
+            
+            // Update UI with data from the miner
+            setInterval(() => {
+                document.getElementById('hashrate').innerText = GetHashRate();
+                document.getElementById('shares').innerText = GetShares();
+                document.getElementById('mined').innerText = GetTotalMined();
+            }, 2000);
+        };
+    </script>
+</body>
+</html>
